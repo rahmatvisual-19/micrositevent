@@ -34,8 +34,14 @@ Route::middleware('auth')->prefix('admin')->group(function () {
 Route::post('/api/microsite/{slug}/click/{componentId}', [PublicMicrositeController::class, 'trackClick'])
     ->name('microsite.click');
 
+// Root URL opens Admin Panel (redirects to Login if guest)
+Route::get('/', function () {
+    return auth()->check()
+        ? redirect()->route('admin.index')
+        : redirect()->route('login');
+})->name('microsite.home');
+
 // Public Microsite pages
-Route::get('/', [PublicMicrositeController::class, 'home'])->name('microsite.home');
 Route::get('/{slug}', [PublicMicrositeController::class, 'show'])
     ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')
     ->name('microsite.show');

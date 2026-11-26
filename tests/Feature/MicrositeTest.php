@@ -17,13 +17,12 @@ class MicrositeTest extends TestCase
     {
         $this->seed();
 
-        $this->get('/')
-            ->assertOk()
-            ->assertSee('og:title')
-            ->assertSee('id="microsite-root"', false);
+        $this->get('/')->assertRedirect('/login');
 
         $this->get('/namakamu')
             ->assertOk()
+            ->assertSee('og:title')
+            ->assertSee('id="microsite-root"', false)
             ->assertSee('namakamu');
     }
 
