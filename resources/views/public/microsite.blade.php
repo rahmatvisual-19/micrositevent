@@ -12,11 +12,48 @@
             ->sortBy(fn ($c) => $c['order'] ?? 0)
             ->values();
         $activeBgComp = $activeComponents->last(fn ($c) => ($c['type'] ?? '') === 'background');
+        $profileComp = $activeComponents->firstWhere('type', 'profile')['data'] ?? [];
         $theme = array_merge($settings['theme'] ?? [], $activeBgComp['data'] ?? []);
-        $metaTitle = $seo['title'] ?? ($microsite->slug . ' — Megalink');
-        $metaDesc = $seo['description'] ?? 'Kumpulan tautan, kontak, dan profil dalam satu halaman.';
-        $ogImage = $seo['ogImage'] ?? '';
-        $favicon = $seo['favicon'] ?? '';
+
+        $rawTitle = trim((string) ($seo['title'] ?? ''));
+        $rawDesc = trim((string) ($seo['description'] ?? ''));
+        $metaTitle = $rawTitle !== ''
+            ? $rawTitle
+            : (!empty(trim((string) ($profileComp['name'] ?? '')))
+                ? trim((string) $profileComp['name']) . ' — EO TOKABE'
+                : $microsite->slug . ' — EO TOKABE');
+        $metaDesc = $rawDesc !== ''
+            ? $rawDesc
+            : (!empty(trim((string) ($profileComp['bio'] ?? '')))
+                ? trim((string) $profileComp['bio'])
+                : 'Kumpulan tautan, kontak, dan profil dalam satu halaman.');
+
+        $toAbsoluteUrl = function (?string $path): string {
+            $path = trim((string) $path);
+            if ($path === '') {
+                return '';
+            }
+            if (preg_match('#^https?://#i', $path)) {
+                return $path;
+            }
+            return url($path);
+        };
+
+        $ogImage = $toAbsoluteUrl($seo['ogImage'] ?? '');
+        $faviconRaw = trim((string) ($seo['favicon'] ?? ''));
+        $favicon = $toAbsoluteUrl($faviconRaw);
+        $cacheBust = $microsite->updated_at?->timestamp;
+        $faviconUrl = $favicon !== '' && $cacheBust
+            ? $favicon . (str_contains($favicon, '?') ? '&' : '?') . 'v=' . $cacheBust
+            : $favicon;
+        $faviconExt = strtolower(pathinfo(parse_url($faviconRaw, PHP_URL_PATH) ?: '', PATHINFO_EXTENSION));
+        $faviconMime = match ($faviconExt) {
+            'svg' => 'image/svg+xml',
+            'ico' => 'image/x-icon',
+            'webp' => 'image/webp',
+            'jpg', 'jpeg' => 'image/jpeg',
+            default => 'image/png',
+        };
         $publicUrl = url('/' . $microsite->slug);
         $fontName = $theme['font'] ?? 'Plus Jakarta Sans';
         $googleFontParam = urlencode($fontName);
@@ -136,18 +173,23 @@
     <title>{{ $metaTitle }}</title>
     <meta name="description" content="{{ $metaDesc }}">
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ config('app.name', 'EO TOKABE') }}">
     <meta property="og:url" content="{{ $publicUrl }}">
     <meta property="og:title" content="{{ $metaTitle }}">
     <meta property="og:description" content="{{ $metaDesc }}">
     @if ($ogImage)
         <meta property="og:image" content="{{ $ogImage }}">
+        <meta property="og:image:secure_url" content="{{ $ogImage }}">
+        <meta property="og:image:alt" content="{{ $metaTitle }}">
         <meta name="twitter:image" content="{{ $ogImage }}">
     @endif
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ $metaTitle }}">
     <meta name="twitter:description" content="{{ $metaDesc }}">
-    @if ($favicon)
-        <link rel="icon" href="{{ $favicon }}">
+    @if ($faviconUrl)
+        <link rel="icon" type="{{ $faviconMime }}" href="{{ $faviconUrl }}">
+        <link rel="shortcut icon" type="{{ $faviconMime }}" href="{{ $faviconUrl }}">
+        <link rel="apple-touch-icon" href="{{ $faviconUrl }}">
     @endif
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -208,7 +250,7 @@
 
             @php
                 $showFooter = ($settings['showFooter'] ?? true) !== false;
-                $footerText = trim($settings['footerText'] ?? 'Dibuat dengan Megalink');
+                $footerText = trim($settings['footerText'] ?? 'Dibuat dengan EO TOKABE');
                 $footerUrl = trim($settings['footerUrl'] ?? '');
             @endphp
             @if ($showFooter && $footerText !== '')

@@ -205,14 +205,14 @@ class Microsite extends Model
                         'buttonStyle' => 'cyberpunk',
                     ],
                     'seo' => [
-                        'title' => $cleanName.' — Megalink',
+                        'title' => $cleanName.' — EO TOKABE',
                         'description' => 'Hub resmi '.$cleanName.' — semua tautan, jadwal, dan komunitas.',
                         'ogImage' => '',
                         'favicon' => '',
                     ],
                     'showShareButton' => true,
                     'showFooter' => true,
-                    'footerText' => 'Dibuat dengan Megalink',
+                    'footerText' => 'Dibuat dengan EO TOKABE',
                     'footerUrl' => '',
                 ],
                 'components' => [
@@ -339,14 +339,14 @@ class Microsite extends Model
                         'buttonStyle' => 'glass',
                     ],
                     'seo' => [
-                        'title' => $cleanName.' — Megalink',
+                        'title' => $cleanName.' — EO TOKABE',
                         'description' => 'Halaman resmi '.$cleanName.' — solusi kreatif & digital.',
                         'ogImage' => '',
                         'favicon' => '',
                     ],
                     'showShareButton' => true,
                     'showFooter' => true,
-                    'footerText' => 'Dibuat dengan Megalink',
+                    'footerText' => 'Dibuat dengan EO TOKABE',
                     'footerUrl' => '',
                 ],
                 'components' => [
@@ -475,14 +475,14 @@ class Microsite extends Model
                         'buttonStyle' => 'outline',
                     ],
                     'seo' => [
-                        'title' => $cleanName.' — Megalink',
+                        'title' => $cleanName.' — EO TOKABE',
                         'description' => 'Halaman eksklusif '.$cleanName.'.',
                         'ogImage' => '',
                         'favicon' => '',
                     ],
                     'showShareButton' => true,
                     'showFooter' => true,
-                    'footerText' => 'Dibuat dengan Megalink',
+                    'footerText' => 'Dibuat dengan EO TOKABE',
                     'footerUrl' => '',
                 ],
                 'components' => [
@@ -619,14 +619,14 @@ class Microsite extends Model
                         'buttonStyle' => 'shadow',
                     ],
                     'seo' => [
-                        'title' => $cleanName.' — Megalink',
+                        'title' => $cleanName.' — EO TOKABE',
                         'description' => 'Promo spesial & link pemesanan resmi '.$cleanName.'.',
                         'ogImage' => '',
                         'favicon' => '',
                     ],
                     'showShareButton' => true,
                     'showFooter' => true,
-                    'footerText' => 'Dibuat dengan Megalink',
+                    'footerText' => 'Dibuat dengan EO TOKABE',
                     'footerUrl' => '',
                 ],
                 'components' => [
@@ -747,14 +747,14 @@ class Microsite extends Model
                         'buttonStyle' => 'gradient',
                     ],
                     'seo' => [
-                        'title' => $cleanName.' — Megalink',
+                        'title' => $cleanName.' — EO TOKABE',
                         'description' => 'Portal informasi & layanan resmi '.$cleanName.'.',
                         'ogImage' => '',
                         'favicon' => '',
                     ],
                     'showShareButton' => true,
                     'showFooter' => true,
-                    'footerText' => 'Dibuat dengan Megalink',
+                    'footerText' => 'Dibuat dengan EO TOKABE',
                     'footerUrl' => '',
                 ],
                 'components' => [
@@ -882,14 +882,14 @@ class Microsite extends Model
                         'buttonStyle' => 'soft',
                     ],
                     'seo' => [
-                        'title' => $cleanName.' — Megalink',
+                        'title' => $cleanName.' — EO TOKABE',
                         'description' => 'Koleksi & tautan pilihan dari '.$cleanName.'.',
                         'ogImage' => '',
                         'favicon' => '',
                     ],
                     'showShareButton' => true,
                     'showFooter' => true,
-                    'footerText' => 'Dibuat dengan Megalink',
+                    'footerText' => 'Dibuat dengan EO TOKABE',
                     'footerUrl' => '',
                 ],
                 'components' => [
@@ -1006,14 +1006,14 @@ class Microsite extends Model
                         'buttonStyle' => 'holo',
                     ],
                     'seo' => [
-                        'title' => $cleanName.' — Megalink',
+                        'title' => $cleanName.' — EO TOKABE',
                         'description' => 'Event, rilisan terbaru & tautan resmi '.$cleanName.'.',
                         'ogImage' => '',
                         'favicon' => '',
                     ],
                     'showShareButton' => true,
                     'showFooter' => true,
-                    'footerText' => 'Dibuat dengan Megalink',
+                    'footerText' => 'Dibuat dengan EO TOKABE',
                     'footerUrl' => '',
                 ],
                 'components' => [
@@ -1123,9 +1123,9 @@ class Microsite extends Model
 
         // Default: modern_minimal
         $payload = self::defaultPayload($slug);
-        $payload['settings']['seo']['title'] = $cleanName.' — Megalink';
+        $payload['settings']['seo']['title'] = $cleanName.' — EO TOKABE';
         $payload['settings']['showFooter'] = true;
-        $payload['settings']['footerText'] = 'Dibuat dengan Megalink';
+        $payload['settings']['footerText'] = 'Dibuat dengan EO TOKABE';
         $payload['settings']['footerUrl'] = '';
         $payload['settings']['theme']['bgType'] = 'image';
         $payload['settings']['theme']['bgImage'] = '/images/backgrounds/abstract-nordic-frost.svg';
@@ -1270,7 +1270,7 @@ class Microsite extends Model
                         'name' => '[nama kamu]',
                         'phone' => '+6281234567890',
                         'email' => 'halo@namakamu.com',
-                        'company' => 'Megalink Studio',
+                        'company' => 'EO TOKABE',
                         'color' => '#0f172a',
                     ],
                 ],

@@ -515,7 +515,7 @@ export function renderLivePreview(container, payload, publicUrl) {
         .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
 
     const showFooter = settings.showFooter !== false;
-    const footerText = (settings.footerText ?? 'Dibuat dengan Megalink').trim();
+    const footerText = (settings.footerText ?? 'Dibuat dengan EO TOKABE').trim();
     const footerUrl = (settings.footerUrl || '').trim();
     const footerHtml =
         showFooter && footerText

@@ -229,7 +229,7 @@ function renderSettingsPanel() {
                 <div class="flex items-center justify-between">
                     <div>
                         <div class="text-xs font-semibold text-slate-800">Teks Footer</div>
-                        <p class="text-[11px] text-slate-500">Ubah atau sembunyikan teks "Dibuat dengan Megalink" di bagian bawah.</p>
+                        <p class="text-[11px] text-slate-500">Ubah atau sembunyikan teks "Dibuat dengan EO TOKABE" di bagian bawah.</p>
                     </div>
                     <button type="button" data-toggle-footer="1" role="switch" aria-checked="${s.showFooter !== false}" class="relative inline-flex h-6 w-10 shrink-0 cursor-pointer items-center rounded-full transition-colors ${s.showFooter !== false ? 'bg-slate-900' : 'bg-slate-300'}">
                         <span class="inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform ${s.showFooter !== false ? 'translate-x-5' : 'translate-x-1'}"></span>
@@ -237,7 +237,7 @@ function renderSettingsPanel() {
                 </div>
                 ${s.showFooter !== false ? `
                     <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                        <input type="text" data-setting="footerText" value="${escapeHtml(s.footerText ?? 'Dibuat dengan Megalink')}" placeholder="Contoh: © 2026 IAEI" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900">
+                        <input type="text" data-setting="footerText" value="${escapeHtml(s.footerText ?? 'Dibuat dengan EO TOKABE')}" placeholder="Contoh: © 2026 EO TOKABE" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900">
                         <input type="url" data-setting="footerUrl" value="${escapeHtml(s.footerUrl || '')}" placeholder="Link footer opsional (https://...)" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900">
                     </div>
                 ` : ''}
@@ -308,27 +308,32 @@ function renderSettingsPanel() {
         </section>
 
         <section class="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
-            <h3 class="text-sm font-bold text-slate-900">SEO & Open Graph</h3>
+            <div>
+                <h3 class="text-sm font-bold text-slate-900">SEO & Open Graph</h3>
+                <p class="mt-0.5 text-[11px] text-slate-500">Atur judul, deskripsi, gambar preview saat link dibagikan (WhatsApp/Sosmed), dan Favicon PNG transparan di tab browser.</p>
+            </div>
             <div>
                 <label class="mb-1 block text-xs font-semibold text-slate-700">Meta Title</label>
-                <input type="text" data-seo="title" value="${escapeHtml(seo.title || '')}" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                <input type="text" data-seo="title" value="${escapeHtml(seo.title || '')}" placeholder="Contoh: IAEI — Event Microsite" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
             </div>
             <div>
                 <label class="mb-1 block text-xs font-semibold text-slate-700">Meta Description</label>
-                <textarea rows="2" data-seo="description" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs">${escapeHtml(seo.description || '')}</textarea>
+                <textarea rows="2" data-seo="description" placeholder="Deskripsi singkat yang muncul saat link dibagikan..." class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs">${escapeHtml(seo.description || '')}</textarea>
             </div>
             <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                ${[['ogImage', 'Open Graph Image'], ['favicon', 'Favicon']].map(([k, lbl]) => `
+                ${[['ogImage', 'Open Graph Image (16:9)', 'image/*'], ['favicon', 'Favicon (PNG Transparan)', 'image/png,image/svg+xml,image/webp,image/*']].map(([k, lbl, acc]) => `
                     <div>
                         <label class="mb-1 block text-xs font-semibold text-slate-700">${lbl}</label>
-                        <div class="flex gap-1.5">
+                        <div class="flex items-center gap-1.5">
+                            ${seo[k] ? `<span class="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 ${k === 'favicon' ? 'qr-checkerboard p-1' : 'bg-slate-100'}"><img src="${escapeHtml(seo[k])}" alt="${lbl}" class="h-full w-full ${k === 'favicon' ? 'object-contain' : 'object-cover'}"></span>` : ''}
                             <input type="text" data-seo="${k}" value="${escapeHtml(seo[k] || '')}" placeholder="https://..." class="min-w-0 flex-1 rounded-lg border border-slate-300 px-2.5 py-2 text-xs">
-                            ${seo[k] ? `<button type="button" data-setting-crop-existing="${k}" class="inline-flex cursor-pointer items-center rounded-lg border border-slate-300 bg-white px-2 text-slate-700 hover:bg-slate-100">${uiIconSvg('crop', 'h-3.5 w-3.5')}</button>` : ''}
-                            <label class="inline-flex cursor-pointer items-center rounded-lg border border-slate-300 bg-slate-50 px-2.5 text-slate-700 hover:bg-slate-100">
+                            ${seo[k] ? `<button type="button" data-setting-crop-existing="${k}" title="Crop" class="inline-flex h-9 cursor-pointer items-center rounded-lg border border-slate-300 bg-white px-2 text-slate-700 hover:bg-slate-100">${uiIconSvg('crop', 'h-3.5 w-3.5')}</button>` : ''}
+                            <label title="Upload ${lbl}" class="inline-flex h-9 cursor-pointer items-center rounded-lg border border-slate-300 bg-slate-50 px-2.5 text-slate-700 hover:bg-slate-100">
                                 ${uiIconSvg('upload', 'h-3.5 w-3.5')}
-                                <input type="file" accept="image/*" class="hidden" data-setting-upload="${k}">
+                                <input type="file" accept="${acc}" class="hidden" data-setting-upload="${k}">
                             </label>
                         </div>
+                        ${k === 'favicon' ? '<p class="mt-1 text-[10px] text-slate-400">Mendukung PNG/SVG tanpa background — transparansi otomatis dipertahankan.</p>' : '<p class="mt-1 text-[10px] text-slate-400">Rekomendasi 1200×630px untuk preview WhatsApp & media sosial.</p>'}
                     </div>
                 `).join('')}
             </div>
@@ -921,17 +926,26 @@ settingsEl.addEventListener('click', (e) => {
         const target = cropExist.dataset.settingCropExisting;
         const src = target === 'bgImage' ? payload.settings.theme?.bgImage : payload.settings.seo?.[target];
         if (!src) return;
+        const isFavicon = target === 'favicon';
         const aspect = target === 'bgImage' ? '9:16' : target === 'ogImage' ? '16:9' : '1:1';
         cropper.open({
             src,
             isObjectUrl: false,
-            fileName: `${target}.jpg`,
+            fileName: isFavicon ? 'favicon.png' : `${target}.jpg`,
             defaultAspect: aspect,
-            title: `Crop ${target}`,
+            allowedAspects: isFavicon ? ['1:1'] : null,
+            preserveTransparency: isFavicon,
+            outputSize: isFavicon ? 512 : 1200,
+            title: isFavicon ? 'Crop Favicon (PNG Transparan)' : `Crop ${target}`,
             onConfirm: async (file) => {
                 const res = await uploadFile(file);
-                if (target === 'bgImage') payload.settings.theme.bgImage = res.url;
-                else payload.settings.seo[target] = res.url;
+                if (target === 'bgImage') {
+                    payload.settings.theme = payload.settings.theme || {};
+                    payload.settings.theme.bgImage = res.url;
+                } else {
+                    payload.settings.seo = payload.settings.seo || {};
+                    payload.settings.seo[target] = res.url;
+                }
                 renderSettingsPanel();
                 updatePreviewOnly();
                 scheduleAutosave();
@@ -952,7 +966,7 @@ settingsEl.addEventListener('click', (e) => {
             settings: payload.settings || {},
             components: payload.components || [],
         };
-        const filename = `megalink-${payload.settings?.slug || savedSlug || 'backup'}.json`;
+        const filename = `eo-tokabe-${payload.settings?.slug || savedSlug || 'backup'}.json`;
         const blob = new Blob([JSON.stringify(exportObj, null, 2)], { type: 'application/json;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -1060,23 +1074,47 @@ settingsEl.addEventListener('input', (e) => {
     }
 });
 
-settingsEl.addEventListener('change', (e) => {
+settingsEl.addEventListener('change', async (e) => {
     if (e.target.dataset.settingUpload) {
         const file = e.target.files?.[0];
         if (!file) return;
         const target = e.target.dataset.settingUpload;
+        const isFavicon = target === 'favicon';
         const aspect = target === 'bgImage' ? '9:16' : target === 'ogImage' ? '16:9' : '1:1';
         e.target.value = '';
+
+        // Direct upload for SVG favicon so vector transparency stays crisp
+        if (isFavicon && (file.type === 'image/svg+xml' || /\.svg$/i.test(file.name))) {
+            try {
+                const res = await uploadFile(file);
+                payload.settings.seo = payload.settings.seo || {};
+                payload.settings.seo.favicon = res.url;
+                renderSettingsPanel();
+                scheduleAutosave();
+            } catch (err) {
+                alert(err.message);
+            }
+            return;
+        }
+
         cropper.open({
             src: URL.createObjectURL(file),
             isObjectUrl: true,
             fileName: file.name,
             defaultAspect: aspect,
-            title: `Crop ${target}`,
+            allowedAspects: isFavicon ? ['1:1'] : null,
+            preserveTransparency: isFavicon,
+            outputSize: isFavicon ? 512 : 1200,
+            title: isFavicon ? 'Crop Favicon (PNG Transparan)' : `Crop ${target}`,
             onConfirm: async (croppedFile) => {
                 const res = await uploadFile(croppedFile);
-                if (target === 'bgImage') payload.settings.theme.bgImage = res.url;
-                else payload.settings.seo[target] = res.url;
+                if (target === 'bgImage') {
+                    payload.settings.theme = payload.settings.theme || {};
+                    payload.settings.theme.bgImage = res.url;
+                } else {
+                    payload.settings.seo = payload.settings.seo || {};
+                    payload.settings.seo[target] = res.url;
+                }
                 renderSettingsPanel();
                 updatePreviewOnly();
                 scheduleAutosave();

@@ -172,7 +172,7 @@ class MicrositeTest extends TestCase
         $exportRes = $this->actingAs($user)
             ->get("/admin/microsites/{$site->id}/export")
             ->assertOk()
-            ->assertHeader('content-disposition', 'attachment; filename="megalink-namakamu.json"');
+            ->assertHeader('content-disposition', 'attachment; filename="eo-tokabe-namakamu.json"');
 
         $exportedContent = $exportRes->getContent();
         $exportedDecoded = json_decode($exportedContent, true);
@@ -248,5 +248,36 @@ class MicrositeTest extends TestCase
         $this->assertEquals('cyberpunk', $profile['data']['cardStyle']);
 
         $this->get('/cyber-arena')->assertOk()->assertSee('Cyber Arena');
+    }
+
+    public function test_seo_open_graph_and_favicon_persist_and_render_with_absolute_urls(): void
+    {
+        $this->seed();
+        $user = User::where('email', 'admin@megalink.test')->firstOrFail();
+        $site = Microsite::firstOrFail();
+
+        $payload = $site->payload;
+        $payload['settings']['seo'] = [
+            'title' => 'IAEI (Ikatan Ahli Ekonomi Islam Indonesia)',
+            'description' => 'Islamic Economics and Finance as Catalysts for Inclusive Growth.',
+            'ogImage' => '/storage/uploads/event-og.jpg',
+            'favicon' => '/storage/uploads/event-icon.png',
+        ];
+
+        $this->actingAs($user)
+            ->putJson("/admin/api/microsites/{$site->id}", ['payload' => $payload])
+            ->assertOk();
+
+        $fresh = $site->fresh();
+        $this->assertEquals('IAEI (Ikatan Ahli Ekonomi Islam Indonesia)', $fresh->payload['settings']['seo']['title']);
+        $this->assertEquals('/storage/uploads/event-icon.png', $fresh->payload['settings']['seo']['favicon']);
+
+        $this->get('/namakamu')
+            ->assertOk()
+            ->assertSee('<title>IAEI (Ikatan Ahli Ekonomi Islam Indonesia)</title>', false)
+            ->assertSee('property="og:title" content="IAEI (Ikatan Ahli Ekonomi Islam Indonesia)"', false)
+            ->assertSee('property="og:description" content="Islamic Economics and Finance as Catalysts for Inclusive Growth."', false)
+            ->assertSee('property="og:image" content="'.url('/storage/uploads/event-og.jpg').'"', false)
+            ->assertSee('<link rel="icon" type="image/png" href="'.url('/storage/uploads/event-icon.png'), false);
     }
 }

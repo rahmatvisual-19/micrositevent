@@ -14,7 +14,7 @@ class DatabaseSeeder extends Seeder
         $admin = User::updateOrCreate(
             ['email' => 'admin@megalink.test'],
             [
-                'name' => 'Admin Megalink',
+                'name' => 'Admin EO TOKABE',
                 'password' => Hash::make('password123'),
             ]
         );

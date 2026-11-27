@@ -37,6 +37,8 @@ export function createImageCropper() {
         aspectId: '1:1',
         allowedAspects: null,
         circular: false,
+        preserveTransparency: false,
+        outputSize: 1200,
         zoom: 1,
         rotation: 0,
         offset: { x: 0, y: 0 },
@@ -76,6 +78,8 @@ export function createImageCropper() {
         boxEl.style.height = `${box.height}px`;
         boxEl.classList.toggle('rounded-full', state.circular && state.aspectId === '1:1');
         boxEl.classList.toggle('rounded-xl', !(state.circular && state.aspectId === '1:1'));
+        boxEl.classList.toggle('qr-checkerboard', Boolean(state.preserveTransparency));
+        boxEl.classList.toggle('bg-slate-900', !state.preserveTransparency);
 
         if (state.imgMeta) {
             imgEl.style.width = `${state.imgMeta.natW}px`;
@@ -195,10 +199,11 @@ export function createImageCropper() {
 
         try {
             const { preset, box, scale } = calcMetrics();
-            let outW = 1200;
+            const maxDim = Number(state.outputSize) || 1200;
+            let outW = maxDim;
             let outH = Math.round(outW / preset.ratio);
-            if (outH > 1200) {
-                outH = 1200;
+            if (outH > maxDim) {
+                outH = maxDim;
                 outW = Math.round(outH * preset.ratio);
             }
 
@@ -209,8 +214,12 @@ export function createImageCropper() {
             const pixelRatio = outW / box.width;
             const drawScale = scale * pixelRatio;
 
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, outW, outH);
+            if (state.preserveTransparency) {
+                ctx.clearRect(0, 0, outW, outH);
+            } else {
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, outW, outH);
+            }
             ctx.save();
             ctx.translate(outW / 2 + state.offset.x * pixelRatio, outH / 2 + state.offset.y * pixelRatio);
             ctx.rotate((state.rotation * Math.PI) / 180);
@@ -223,12 +232,18 @@ export function createImageCropper() {
             );
             ctx.restore();
 
+            const mimeType = state.preserveTransparency ? 'image/png' : 'image/jpeg';
+            const ext = state.preserveTransparency ? 'png' : 'jpg';
             const blob = await new Promise((resolve, reject) => {
-                canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('Gagal memproses hasil crop.'))), 'image/jpeg', 0.92);
+                canvas.toBlob(
+                    (b) => (b ? resolve(b) : reject(new Error('Gagal memproses hasil crop.'))),
+                    mimeType,
+                    state.preserveTransparency ? undefined : 0.92
+                );
             });
 
             const base = (state.fileName || 'image').replace(/\.[^.]+$/, '');
-            const file = new File([blob], `${base}-cropped.jpg`, { type: 'image/jpeg' });
+            const file = new File([blob], `${base}-cropped.${ext}`, { type: mimeType });
             await state.onConfirm(file);
             close();
         } catch (err) {
@@ -244,7 +259,7 @@ export function createImageCropper() {
     });
 
     return {
-        open({ src, isObjectUrl = false, fileName = 'image.jpg', defaultAspect = '1:1', allowedAspects = null, circular = false, title = 'Crop Gambar', onConfirm }) {
+        open({ src, isObjectUrl = false, fileName = 'image.jpg', defaultAspect = '1:1', allowedAspects = null, circular = false, preserveTransparency = false, outputSize = 1200, title = 'Crop Gambar', onConfirm }) {
             state = {
                 src,
                 isObjectUrl,
@@ -252,6 +267,8 @@ export function createImageCropper() {
                 aspectId: defaultAspect,
                 allowedAspects,
                 circular,
+                preserveTransparency,
+                outputSize,
                 zoom: 1,
                 rotation: 0,
                 offset: { x: 0, y: 0 },

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Login Admin — Megalink</title>
+    <title>Login Admin — EO TOKABE</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -20,7 +20,7 @@
                     </svg>
                 </div>
                 <h1 class="text-2xl font-extrabold tracking-tight text-slate-900">
-                    Megalink Admin
+                    EO TOKABE Admin
                 </h1>
                 <p class="mt-1 text-sm text-slate-500">
                     Masuk untuk mengelola microsite & komponen kamu.

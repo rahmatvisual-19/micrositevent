@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Admin Dashboard — Megalink</title>
+    <title>Admin Dashboard — EO TOKABE</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -19,7 +19,7 @@
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4"><path d="M13.828 10.172a4 4 0 0 0-5.656 0l-4 4a4 4 0 1 0 5.656 5.656l1.102-1.101m-.758-4.899a4 4 0 0 0 5.656 0l4-4a4 4 0 0 0-5.656-5.656l-1.1 1.1"/></svg>
                 </span>
                 <div>
-                    <div class="text-sm font-extrabold leading-none tracking-tight text-slate-900">Megalink Admin</div>
+                    <div class="text-sm font-extrabold leading-none tracking-tight text-slate-900">EO TOKABE</div>
                     <div class="mt-0.5 text-[11px] text-slate-500">{{ $user->email }}</div>
                 </div>
             </div>
@@ -230,7 +230,7 @@
 
                                 <a
                                     href="{{ route('admin.microsites.export', $site) }}"
-                                    download="megalink-{{ $site->slug }}.json"
+                                    download="eo-tokabe-{{ $site->slug }}.json"
                                     title="Export JSON"
                                     class="rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                                 >
@@ -448,7 +448,7 @@
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-5 w-5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
                         </span>
                         <span id="import-file-label" class="mt-2.5 text-xs font-semibold text-slate-800">Klik untuk pilih file JSON atau seret ke sini</span>
-                        <span id="import-file-meta" class="mt-1 text-[11px] text-slate-500">Format .json (maks. 2MB) hasil Export Megalink</span>
+                        <span id="import-file-meta" class="mt-1 text-[11px] text-slate-500">Format .json (maks. 2MB) hasil Export EO TOKABE</span>
                         <input id="import-json-input" name="json_file" type="file" accept=".json,application/json" required class="hidden">
                     </label>
                     <div id="import-preview-box" class="mt-2.5 hidden rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs text-emerald-800"></div>
@@ -541,7 +541,7 @@
                         const data = parsed?.payload && typeof parsed.payload === 'object' ? parsed.payload : parsed;
                         const comps = Array.isArray(data?.components) ? data.components : null;
                         if (!data?.settings || !comps) {
-                            throw new Error('Struktur JSON tidak sesuai format Megalink.');
+                            throw new Error('Struktur JSON tidak sesuai format EO TOKABE.');
                         }
                         const profile = comps.find((c) => c.type === 'profile')?.data || {};
                         const brandName = profile.name || data.settings.slug || 'Microsite';

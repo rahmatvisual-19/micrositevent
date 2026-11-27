@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Admin Page Builder — Megalink</title>
+    <title>Admin Page Builder — EO TOKABE</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -26,7 +26,7 @@
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4"><path d="M13.828 10.172a4 4 0 0 0-5.656 0l-4 4a4 4 0 1 0 5.656 5.656l1.102-1.101m-.758-4.899a4 4 0 0 0 5.656 0l4-4a4 4 0 0 0-5.656-5.656l-1.1 1.1"/></svg>
                 </span>
                 <div>
-                    <div class="text-sm font-extrabold leading-none tracking-tight text-slate-900">Megalink Studio</div>
+                    <div class="text-sm font-extrabold leading-none tracking-tight text-slate-900">EO TOKABE Studio</div>
                     <div class="mt-0.5 text-[11px] text-slate-500">/{{ $initialData['slug'] ?? '' }}</div>
                 </div>
             </div>

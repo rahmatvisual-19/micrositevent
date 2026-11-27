@@ -170,6 +170,10 @@ class AdminMicrositeController extends Controller
         ]);
 
         $payload = $validated['payload'];
+        $rawSettings = $request->input('payload.settings', []);
+        if (is_array($rawSettings)) {
+            $payload['settings'] = array_merge($rawSettings, $payload['settings']);
+        }
         $hasProfile = collect($payload['components'])->contains(fn ($c) => ($c['type'] ?? '') === 'profile');
 
         if (! $hasProfile) {
@@ -260,7 +264,7 @@ class AdminMicrositeController extends Controller
         ];
 
         $json = json_encode($exportData, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
-        $filename = 'megalink-'.$microsite->slug.'.json';
+        $filename = 'eo-tokabe-'.$microsite->slug.'.json';
 
         return response($json, 200, [
             'Content-Type' => 'application/json; charset=utf-8',
