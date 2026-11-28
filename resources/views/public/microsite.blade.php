@@ -236,8 +236,8 @@
 
             @php
                 $showFooter = ($settings['showFooter'] ?? true) !== false;
-                $footerText = trim($settings['footerText'] ?? 'Dibuat dengan EO TOKABE');
-                $footerUrl = trim($settings['footerUrl'] ?? '');
+                $footerText = trim((string) ($settings['footerText'] ?? ''));
+                $footerUrl = trim((string) ($settings['footerUrl'] ?? ''));
             @endphp
             @if ($showFooter && $footerText !== '')
                 <footer class="mt-6 pb-4 text-center text-xs opacity-65" style="text-shadow: 0 1px 3px rgba(0,0,0,0.45);">

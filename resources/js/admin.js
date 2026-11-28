@@ -228,7 +228,7 @@ function renderSettingsPanel() {
                 </div>
                 ${s.showFooter !== false ? `
                     <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                        <input type="text" data-setting="footerText" value="${escapeHtml(s.footerText ?? 'Dibuat dengan EO TOKABE')}" placeholder="Contoh: © 2026 EO TOKABE" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900">
+                        <input type="text" data-setting="footerText" value="${escapeHtml(s.footerText || '')}" placeholder="Kosongkan untuk menyembunyikan footer" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900">
                         <input type="url" data-setting="footerUrl" value="${escapeHtml(s.footerUrl || '')}" placeholder="Link footer opsional (https://...)" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900">
                     </div>
                 ` : ''}

@@ -212,7 +212,7 @@ class Microsite extends Model
                     ],
                     'showShareButton' => true,
                     'showFooter' => true,
-                    'footerText' => 'Dibuat dengan EO TOKABE',
+                    'footerText' => '',
                     'footerUrl' => '',
                 ],
                 'components' => [
@@ -346,7 +346,7 @@ class Microsite extends Model
                     ],
                     'showShareButton' => true,
                     'showFooter' => true,
-                    'footerText' => 'Dibuat dengan EO TOKABE',
+                    'footerText' => '',
                     'footerUrl' => '',
                 ],
                 'components' => [
@@ -482,7 +482,7 @@ class Microsite extends Model
                     ],
                     'showShareButton' => true,
                     'showFooter' => true,
-                    'footerText' => 'Dibuat dengan EO TOKABE',
+                    'footerText' => '',
                     'footerUrl' => '',
                 ],
                 'components' => [
@@ -626,7 +626,7 @@ class Microsite extends Model
                     ],
                     'showShareButton' => true,
                     'showFooter' => true,
-                    'footerText' => 'Dibuat dengan EO TOKABE',
+                    'footerText' => '',
                     'footerUrl' => '',
                 ],
                 'components' => [
@@ -754,7 +754,7 @@ class Microsite extends Model
                     ],
                     'showShareButton' => true,
                     'showFooter' => true,
-                    'footerText' => 'Dibuat dengan EO TOKABE',
+                    'footerText' => '',
                     'footerUrl' => '',
                 ],
                 'components' => [
@@ -889,7 +889,7 @@ class Microsite extends Model
                     ],
                     'showShareButton' => true,
                     'showFooter' => true,
-                    'footerText' => 'Dibuat dengan EO TOKABE',
+                    'footerText' => '',
                     'footerUrl' => '',
                 ],
                 'components' => [
@@ -1013,7 +1013,7 @@ class Microsite extends Model
                     ],
                     'showShareButton' => true,
                     'showFooter' => true,
-                    'footerText' => 'Dibuat dengan EO TOKABE',
+                    'footerText' => '',
                     'footerUrl' => '',
                 ],
                 'components' => [
@@ -1125,7 +1125,7 @@ class Microsite extends Model
         $payload = self::defaultPayload($slug);
         $payload['settings']['seo']['title'] = $cleanName.' — EO TOKABE';
         $payload['settings']['showFooter'] = true;
-        $payload['settings']['footerText'] = 'Dibuat dengan EO TOKABE';
+        $payload['settings']['footerText'] = '';
         $payload['settings']['footerUrl'] = '';
         $payload['settings']['theme']['bgType'] = 'image';
         $payload['settings']['theme']['bgImage'] = '/images/backgrounds/abstract-nordic-frost.svg';
