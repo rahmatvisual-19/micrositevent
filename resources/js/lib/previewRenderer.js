@@ -532,7 +532,6 @@ export function renderLivePreview(container, payload, publicUrl) {
                 <div class="flex flex-col gap-3.5">
                     ${active.map((c) => renderBlock(c, buttonShapeClass, buttonStyle)).join('')}
                 </div>
-                ${showShare ? `<div class="mt-6 flex justify-center"><button type="button" id="public-share-btn" class="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-full border border-white/20 bg-slate-900/80 px-5 py-2 text-xs font-semibold text-white shadow-md backdrop-blur-md transition hover:bg-slate-900"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-3.5 w-3.5"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg><span data-share-label>Share</span></button></div>` : ''}
                 ${footerHtml}
             </main>
         </div>

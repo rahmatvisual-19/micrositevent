@@ -215,15 +215,6 @@ function renderSettingsPanel() {
                 <span class="px-3 text-xs font-medium text-slate-500 select-none">${escapeHtml(displayHost)}/</span>
                 <input type="text" data-setting="slug" value="${escapeHtml(s.slug || '')}" placeholder="namakamu" class="min-w-0 flex-1 bg-white px-2.5 py-2 text-sm font-semibold text-slate-900 focus:outline-none">
             </div>
-            <div class="flex items-center justify-between border-t border-slate-100 pt-3">
-                <div>
-                    <div class="text-xs font-semibold text-slate-800">Tombol Share di Halaman Publik</div>
-                    <p class="text-[11px] text-slate-500">Tampilkan tombol salin URL & share native di bagian paling bawah halaman.</p>
-                </div>
-                <button type="button" data-toggle-share="1" role="switch" aria-checked="${s.showShareButton !== false}" class="relative inline-flex h-6 w-10 shrink-0 cursor-pointer items-center rounded-full transition-colors ${s.showShareButton !== false ? 'bg-slate-900' : 'bg-slate-300'}">
-                    <span class="inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform ${s.showShareButton !== false ? 'translate-x-5' : 'translate-x-1'}"></span>
-                </button>
-            </div>
 
             <div class="space-y-2.5 border-t border-slate-100 pt-3">
                 <div class="flex items-center justify-between">
